@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>n8n Automatisation — Design moderne & épuré</title>
+  <meta name="description" content="Site moderne et épuré dédié à l’automatisation avec n8n : workflows, intégrations, bonnes pratiques et galerie de cas d’usage." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0e1116;
+      --panel:#141922;
+      --soft:#1a2030;
+      --text:#e9eef8;
+      --muted:#b8c2d6;
+      --accent:#6be6ff;
+      --accent-2:#9df1ff;
+      --ok:#4ae39b;
+      --line:rgba(255,255,255,0.08);
+      --shadow:0 20px 40px rgba(0,0,0,0.35);
+      --radius:18px;
+      --radius-sm:12px;
+      --gap:22px;
+      --max:1120px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:
+        radial-gradient(1000px 500px at 80% -100px, rgba(107,230,255,0.08), transparent 60%),
+        radial-gradient(800px 420px at 0% 10%, rgba(77,145,255,0.08), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      font-family:Inter, "Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height:1.65;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    a{color:var(--accent);text-decoration:none}
+    a:hover{color:var(--accent-2)}
+    .wrap{max-width:var(--max);margin:0 auto;padding:30px var(--gap) 80px}
+    header{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:16px;margin-bottom:34px
+    }
+    .logo{
+      display:flex; align-items:center; gap:14px; text-decoration:none;
+    }
+    .logo-mark{
+      width:44px;height:44px;border-radius:12px;
+      background: conic-gradient(from 180deg at 50% 50%, #1a2130, #213049, #274365, #1a2130);
+      position:relative; box-shadow: var(--shadow);
+      outline:1px solid var(--line);
+    }
+    .logo-mark::after{
+      content:"";
+      position:absolute; inset:9px; border-radius:9px;
+      background:
+        radial-gradient(16px 16px at 50% 60%, var(--accent), transparent 70%),
+        radial-gradient(12px 12px at 35% 35%, var(--accent-2), transparent 70%),
+        radial-gradient(10px 10px at 70% 35%, rgba(255,255,255,0.75), transparent 70%);
+      filter:saturate(1.2) contrast(1.05);
+      opacity:0.95;
+    }
+    .logo-text{
+      font-weight:700; letter-spacing:0.3px; font-size:20px;
+    }
+    nav{display:flex; gap:18px; flex-wrap:wrap}
+    nav a{color:var(--muted); padding:8px 12px; border-radius:10px; transition:all .2s}
+    nav a:hover{background-color:var(--line); color:var(--text)}
+    .hero{
+      border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+      background:
+        linear-gradient(180deg, rgba(20,26,36,0.7), rgba(20,26,36,0.6)),
+        url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+      box-shadow: var(--shadow);
+      position:relative;
+    }
+    .hero-content{ padding:70px 36px 80px; backdrop-filter:saturate(1.1) }
+    .kicker{ color:var(--accent-2); text-transform:uppercase; letter-spacing:2.2px; font-size:12px }
+    h1{
+      font-family:"Plus Jakarta Sans", Inter, system-ui;
+      font-weight:700; font-size:42px; line-height:1.1; margin:12px 0 14px;
+    }
+    .subtitle{max-width:780px;color:var(--muted); font-size:18px}
+    .cta-row{display:flex; gap:14px; flex-wrap:wrap; margin-top:26px}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:12px 16px; border-radius:12px; border:1px solid var(--line);
+      background:rgba(255,255,255,0.03); color:var(--text); cursor:pointer;
+      transition:transform .08s ease, background .2s;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg, var(--accent), var(--accent-2));
+      color:#0b1220; font-weight:600; border:none;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .section{margin-top:48px}
+    .section h2{
+      font-family:"Plus Jakarta Sans", Inter; font-size:28px; margin:0 0 16px;
+      border-left:4px solid var(--accent); padding-left:12px;
+    }
+    .grid{
+      display:grid; grid-template-columns:1fr; gap:var(--gap); margin-top:22px;
+    }
+    @media(min-width:900px){ .grid{ grid-template-columns: 1fr 1fr; } }
+    .card{
+      background:linear-gradient(180deg, rgba(26,32,45,0.6), rgba(22,28,40,0.7));
+      border:1px solid var(--line); border-radius:var(--radius);
+      padding:22px; box-shadow: var(--shadow);
+    }
+    .card h3{margin:6px 0 10px; font-size:22px}
+    .card p{color:var(--muted)}
+    .specs{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px}
+    .specs div{background:rgba(255,255,255,0.03); border:1px solid var(--line); border-radius:12px; padding:12px}
+    .pill{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:20px; background:rgba(107,230,255,0.1); border:1px solid rgba(107,230,255,0.35); color:var(--accent)}
+    .flow{
+      display:grid; grid-template-columns:1fr; gap:var(--gap);
+    }
+    @media(min-width:900px){ .flow{ grid-template-columns: repeat(3, 1fr); } }
+    .step{
+      background:linear-gradient(180deg, rgba(23,29,42,0.6), rgba(18,23,34,0.7));
+      border:1px solid var(--line); border-radius:var(--radius-sm); padding:18px;
+    }
+    .step .num{
+      width:30px;height:30px;border-radius:8px;
+      display:grid; place-items:center;
+      background:rgba(107,230,255,0.18); color:var(--accent); font-weight:700; margin-bottom:10px;
+      border:1px solid rgba(107,230,255,0.35);
+    }
+    .integrations{
+      display:grid; grid-template-columns:1fr; gap:var(--gap); margin-top:18px;
+    }
+    @media(min-width:900px){ .integrations{ grid-template-columns: repeat(4, 1fr); } }
+    .int-card{
+      position:relative; overflow:hidden; border-radius:16px; border:1px solid var(--line);
+      background:var(--soft); padding:16px;
+    }
+    .int-card .name{font-weight:600}
+    .int-card .desc{color:var(--muted); font-size:14px; margin-top:6px}
+    .notice{
+      margin-top:18px; color:#d8f5ff; font-size:14px;
+      background:rgba(107,230,255,0.09); border:1px dashed rgba(107,230,255,0.35);
+      padding:12px 14px; border-radius:12px;
+    }
+    .gallery{
+      display:grid; grid-template-columns:1fr; gap:var(--gap); margin-top:18px;
+    }
+    @media(min-width:900px){ .gallery{ grid-template-columns: repeat(3, 1fr); } }
+    .img-card{
+      position:relative; overflow:hidden; border-radius:16px; border:1px solid var(--line);
+      background:#12161f;
+    }
+    .img-card img{ width:100%; height:220px; object-fit:cover; display:block; filter:saturate(1.05) contrast(1.05) }
+    .img-card .caption{
+      position:absolute; inset:auto 10px 10px 10px;
+      background:rgba(18,24,32,0.6); backdrop-filter:blur(6px);
+      border:1px solid var(--line); border-radius:12px; padding:8px 10px; color:var(--muted); font-size:14px;
+    }
+    footer{
+      margin-top:60px; padding:22px; color:var(--muted);
+      border-top:1px solid var(--line);
+      display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+    .tag{
+      padding:6px 10px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid var(--line);
+      font-size:13px; color:var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="#">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">n8n Automatisation</span>
+      </a>
+      <nav>
+        <a href="#intro">Accueil</a>
+        <a href="#workflows">Workflows</a>
+        <a href="#integrations">Intégrations</a>
+        <a href="#guide">Guide</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section id="intro" class="hero" aria-label="Introduction à l’automatisation avec n8n">
+      <div class="hero-content">
+        <div class="kicker">Open-source • No-code/Low-code • Extensible</div>
+        <h1>Automatise tes processus avec n8n</h1>
+        <p class="subtitle">
+          Crée des workflows visuels, connecte tes outils et libère du temps. n8n offre la liberté de l’open-source
+          avec la puissance des intégrations et la flexibilité du code quand tu en as besoin.
+        </p>
+        <div class="cta-row">
+          <a href="#guide" class="btn btn-primary">Commencer le guide</a>
+          <a href="#workflows" class="btn">Voir des exemples</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflows" class="section">
+      <h2>Cas d’usage et workflows</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Automation marketing</h3>
+          <p>
+            Synchronise les leads, déclenche des séquences et enrichis tes données en temps réel : CRM, emailing, analytics… reliés en quelques nœuds.
+          </p>
+          <div class="specs">
+            <div><strong>Déclencheurs</strong><br/>Webhook, Cron, Email</div>
+            <div><strong>Destinations</strong><br/>CRM, ESP, Data Warehouse</div>
+            <div><strong>Observabilité</strong><br/>Logs, retries, alertes</div>
+            <div><strong>Temps réel</strong><br/>Événements et files</div>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Ops & support</h3>
+          <p>
+            Routage automatique des tickets, notifications ciblées, enrichissement via API et escalade selon règles. Réduis le temps de résolution et les tâches répétitives.
+          </p>
+          <ul>
+            <li>Mapping des champs intelligent</li>
+            <li>Contrôles de flux et conditions</li>
+            <li>Gestion des erreurs et reprise</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="integrations" class="section">
+      <h2>Intégrations clés</h2>
+      <div class="integrations">
+        <div class="int-card">
+          <div class="pill">API REST</div>
+          <div class="name">HTTP Request</div>
+          <div class="desc">Consomme et orchestre des APIs tierces, signe, pagine et transforme les réponses.</div>
+        </div>
+        <div class="int-card">
+          <div class="pill">Données</div>
+          <div class="name">PostgreSQL / MySQL</div>
+          <div class="desc">Lire/écrire, migrations légères et contrôles de cohérence au fil du workflow.</div>
+        </div>
+        <div class="int-card">
+          <div class="pill">Communication</div>
+          <div class="name">Slack / Teams</div>
+          <div class="desc">Alertes, résumés, boutons d’action pour interagir avec tes pipelines.</div>
+        </div>
+        <div class="int-card">
+          <div class="pill">Cloud</div>
+          <div class="name">S3 / GDrive</div>
+          <div class="desc">Stockage de fichiers, versioning et nettoyage programmé.</div>
+        </div>
+      </div>
+      <p class="notice">
+        Conseil: commence simple, ajoute des contrôles de flux (IF, SWITCH, MERGE) et des garde-fous (error handling) au fur et à mesure.
+      </p>
+    </section>
+
+    <section id="guide" class="section">
+      <h2>Guide pas à pas n8n</h2>
+      <div class="flow">
+        <div class="step">
+          <div class="num">01</div>
+          <h4>Installer n8n</h4>
+          <p>Docker, npm ou n8n Cloud. Choisis l’option qui correspond à ton environnement et à ta gouvernance.</p>
+        </div>
+        <div class="step">
+          <div class="num">02</div>
+          <h4>Créer un workflow</h4>
+          <p>Ajoute un nœud déclencheur (Cron/Webhook), puis connecte tes intégrations. Teste chaque étape.</p>
+        </div>
+        <div class="step">
+          <div class="num">03</div>
+          <h4>Transformer les données</h4>
+          <p>Utilise Function / Code pour des règles spécifiques, ou le nœud Set pour des mappings rapides.</p>
+        </div>
+        <div class="step">
+          <div class="num">04</div>
+          <h4>Gérer le flux</h4>
+          <p>Ajoute des conditions (IF), des branches (Switch) et des limites de débit pour maîtriser les appels API.</p>
+        </div>
+        <div class="step">
+          <div class="num">05</div>
+          <h4>Observabilité</h4>
+          <p>Active les logs, configure les notifications d’échec et prévois des mécanismes de retry intelligents.</p>
+        </div>
+        <div class="step">
+          <div class="num">06</div>
+          <h4>Déploiement</h4>
+          <p>Versionne tes workflows, documente les secrets et sécurise les webhooks (auth, IP whitelisting).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Galerie de workflows</h2>
+      <div class="gallery">
+        <figure class="img-card">
+          <img src="https://images.unsplash.com/photo-1556157382-97eda2d6b3c0?q=80&w=1200&auto=format&fit=crop" alt="Workflow n8n - Marketing automation" />
+          <figcaption class="caption">Marketing • De l’événement au CRM en temps réel</figcaption>
+        </figure>
+        <figure class="img-card">
+          <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=1200&auto=format&fit=crop" alt="Workflow n8n - Intégrations cloud" />
+          <figcaption class="caption">Cloud • Synchronisation de fichiers et nettoyage programmé</figcaption>
+        </figure>
+        <figure class="img-card">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200&auto=format&fit=crop" alt="Workflow n8n - Notifications et support" />
+          <figcaption class="caption">Support • Alimentation de tickets et alertes ciblées</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <div class="card">
+        <p>Besoin d’aide pour concevoir ou fiabiliser tes workflows n8n ? Écris-nous.</p>
+        <form class="grid" action="#" method="post" novalidate>
+          <div class="card" style="padding:16px">
+            <label for="name">Nom</label>
+            <input id="name" name="name" type="text" placeholder="Ton nom"
+                   style="margin-top:8px;width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0e1116;color:var(--text)">
+          </div>
+          <div class="card" style="padding:16px">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="ton@email.com"
+                   style="margin-top:8px;width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0e1116;color:var(--text)">
+          </div>
+          <div class="card" style="grid-column:1/-1; padding:16px">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Ton message"
+                      style="margin-top:8px;width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0e1116;color:var(--text)"></textarea>
+            <div style="margin-top:12px; display:flex; gap:12px">
+              <button class="btn btn-primary" type="submit">Envoyer</button>
+              <button class="btn" type="reset">Effacer</button>
+            </div>
+          </div>
+        </form>
+        <p class="notice">Astuce: fournis une description des systèmes à connecter, les volumes et les SLA pour un design de workflow robuste.</p>
+      </div>
+    </section>
+
+    <footer>
+      <span class="tag">© 2025 n8n Automatisation</span>
+      <span class="tag">Design moderne & épuré</span>
+      <span class="tag">Open-source • Extensible</span>
+    </footer>
+  </div>
+</body>
+</html>

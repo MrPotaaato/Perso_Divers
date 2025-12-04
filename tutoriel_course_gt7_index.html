@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tutoriel Gran Turismo 7 — Guide Clair des Courses</title>
+  <meta name="description" content="Tutoriel au thème clair pour progresser sur Gran Turismo 7 : réglages voiture, trajectoires, stratégies de course, pneus, carburant et permis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7fafc;
+      --panel:#ffffff;
+      --text:#0f172a;
+      --muted:#475569;
+      --line:#e2e8f0;
+      --accent:#2563eb;
+      --accent-2:#60a5fa;
+      --ok:#16a34a;
+      --warn:#d97706;
+      --radius:16px;
+      --radius-sm:12px;
+      --shadow:0 12px 32px rgba(15,23,42,0.08);
+      --max:1100px;
+      --gap:22px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:
+        radial-gradient(1000px 600px at 100% -10%, rgba(96,165,250,0.15), transparent 55%),
+        radial-gradient(900px 500px at -10% 10%, rgba(37,99,235,0.08), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    a{color:var(--accent); text-decoration:none}
+    a:hover{color:#1e40af}
+    .wrap{max-width:var(--max); margin:0 auto; padding:30px 20px 80px}
+    header{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; margin-bottom:28px;
+    }
+    .logo{
+      display:flex; align-items:center; gap:14px; text-decoration:none;
+    }
+    .logo-mark{
+      width:44px; height:44px; border-radius:12px; position:relative;
+      background:linear-gradient(135deg, #60a5fa, #c7d2fe);
+      box-shadow: var(--shadow);
+      outline:1px solid var(--line);
+    }
+    .logo-mark::after{
+      content:""; position:absolute; inset:9px; border-radius:10px;
+      background: radial-gradient(circle at 60% 40%, rgba(255,255,255,0.9), rgba(255,255,255,0.2) 55%, transparent 70%);
+      mix-blend:screen;
+    }
+    .logo-text{
+      font-family:"Plus Jakarta Sans", Inter, system-ui;
+      font-weight:800; letter-spacing:0.2px; font-size:20px; color:#0f172a;
+    }
+    nav{display:flex; gap:10px; flex-wrap:wrap}
+    nav a{
+      color:#0f172a; padding:8px 12px; border-radius:10px; border:1px solid var(--line);
+      background:#ffffffa8; backdrop-filter:saturate(1.1);
+      transition:all .2s;
+    }
+    nav a:hover{transform:translateY(-1px); box-shadow: var(--shadow)}
+    .hero{
+      border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.6)),
+        url('https://images.unsplash.com/photo-1519640350407-953bc0614f4c?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+      box-shadow: var(--shadow);
+    }
+    .hero-content{ padding:64px 28px 70px; background:rgba(255,255,255,0.6) }
+    .kicker{
+      color:#1d4ed8; text-transform:uppercase; letter-spacing:2px; font-size:12px;
+      font-weight:700;
+    }
+    h1{
+      font-family:"Plus Jakarta Sans", Inter, system-ui;
+      font-weight:800; font-size:44px; line-height:1.08; margin:10px 0 10px; color:#0b1220;
+    }
+    .subtitle{max-width:800px; color:var(--muted); font-size:18px}
+
+    .section{margin-top:46px}
+    .section h2{
+      font-family:"Plus Jakarta Sans", Inter; font-size:28px; margin:0 0 16px; color:#0f172a;
+      border-left:4px solid var(--accent); padding-left:12px;
+    }
+    .grid{display:grid; grid-template-columns:1fr; gap:var(--gap)}
+    @media(min-width:900px){ .grid{ grid-template-columns: 1fr 1fr; } }
+    .card{
+      background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+      padding:20px; box-shadow: var(--shadow);
+    }
+    .card h3{margin:6px 0 8px; font-size:20px}
+    .card p{color:var(--muted)}
+
+    .pill{
+      display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px;
+      background:linear-gradient(135deg, #e0e7ff, #e0f2fe); border:1px solid var(--line); color:#1e3a8a; font-weight:700; font-size:12px;
+    }
+
+    .steps{display:grid; grid-template-columns:1fr; gap:var(--gap)}
+    @media(min-width:900px){ .steps{ grid-template-columns: repeat(3, 1fr); } }
+    .step{
+      background:var(--panel); border:1px solid var(--line); border-radius:var(--radius-sm); padding:18px; box-shadow: var(--shadow);
+    }
+    .num{
+      width:30px; height:30px; border-radius:8px; display:grid; place-items:center;
+      background:#dbeafe; color:#1d4ed8; font-weight:800; border:1px solid #bfdbfe; margin-bottom:10px;
+    }
+    .tips{
+      display:grid; grid-template-columns:1fr; gap:var(--gap); margin-top:12px;
+    }
+    @media(min-width:900px){ .tips{ grid-template-columns: repeat(3, 1fr); } }
+    .tip{
+      background:linear-gradient(180deg, #ffffff, #f8fafc); border:1px solid var(--line); border-radius:var(--radius-sm); padding:16px;
+    }
+    .tip .tag{font-weight:700; color:#0f172a}
+    .tip p{margin:6px 0 0; color:var(--muted); font-size:14px}
+
+    .notice{
+      margin-top:14px; color:#0f5132; font-size:14px;
+      background:#ecfdf5; border:1px solid #bbf7d0; border-radius:12px;
+      padding:12px 14px;
+    }
+    .warn{
+      margin-top:14px; color:#7c2d12; font-size:14px;
+      background:#fffbeb; border:1px solid #fde68a; border-radius:12px;
+      padding:12px 14px;
+    }
+
+    .gallery{
+      display:grid; grid-template-columns:1fr; gap:var(--gap); margin-top:16px;
+    }
+    @media(min-width:900px){ .gallery{ grid-template-columns: repeat(3, 1fr); } }
+    .img-card{
+      position:relative; overflow:hidden; border-radius:14px; border:1px solid var(--line); background:#fff;
+    }
+    .img-card img{
+      width:100%; height:220px; object-fit:cover; display:block;
+      filter:contrast(1.05) saturate(1.05);
+    }
+    .img-card .caption{
+      position:absolute; inset:auto 10px 10px 10px;
+      background:rgba(255,255,255,0.8); backdrop-filter:blur(6px);
+      border:1px solid var(--line); border-radius:10px; padding:8px 10px; color:#334155; font-size:14px;
+    }
+
+    footer{
+      margin-top:60px; padding:22px; color:#475569;
+      border-top:1px solid var(--line);
+      display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+    .tag{
+      padding:6px 10px; border-radius:10px; background:#ffffff; border:1px solid var(--line);
+      font-size:13px; color:#334155;
+    }
+
+    /* Table simple */
+    table{width:100%; border-collapse:separate; border-spacing:0; margin-top:8px; font-size:14px}
+    th, td{padding:12px; border-bottom:1px solid var(--line); text-align:left}
+    th{background:#f1f5f9; color:#0f172a; font-weight:700}
+    tr:last-child td{border-bottom:none}
+    code{
+      background:#f1f5f9; color:#0f172a; padding:2px 6px; border-radius:6px; border:1px solid var(--line);
+      font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size:13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="#">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">GT7 Tutoriel Courses</span>
+      </a>
+      <nav>
+        <a href="#intro">Introduction</a>
+        <a href="#pilotage">Pilotage</a>
+        <a href="#reglages">Réglages</a>
+        <a href="#strategie">Stratégie</a>
+        <a href="#permis">Permis</a>
+      </nav>
+    </header>
+
+    <section id="intro" class="hero" aria-label="Tutoriel clair pour progresser sur Gran Turismo 7">
+      <div class="hero-content">
+        <div class="kicker">Gran Turismo 7 • Tutoriel</div>
+        <h1>Devenir plus rapide sur Gran Turismo 7</h1>
+        <p class="subtitle">
+          Un guide clair et structuré pour améliorer tes chronos: lignes de course, gestion des pneus et du carburant,
+          réglages essentiels, et bonnes habitudes de pilotage. Idéal pour les courses solo, Sport Mode et championnats.
+        </p>
+      </div>
+    </section>
+
+    <section id="pilotage" class="section">
+      <h2>Fondamentaux du pilotage</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="pill">Trajectoires • Freinage • Accélération</span>
+          <h3>Construire une ligne propre</h3>
+          <p>
+            Vise une entrée large, un point de corde précis et une sortie qui maximise la vitesse en ligne droite.
+            Freine fort en début de zone, relâche progressivement (trail braking) et réaccélère quand le volant est quasi droit.
+          </p>
+          <div class="notice">
+            Astuce: désactive progressivement les aides intrusives (TC élevé, ASM) pour gagner en feeling.
+          </div>
+        </article>
+        <article class="card">
+          <span class="pill">Points de repère</span>
+          <h3>Freinages constants</h3>
+          <p>
+            Utilise des panneaux, lignes et ombres comme repères. Déplace-les de ±5 m selon charge carburant et état des pneus.
+            Travaille la progressivité: 100% → 0% de frein sur 1–2 s pour garder l’avant chargé.
+          </p>
+          <table aria-label="Pressions et répartition de freinage indicatives">
+            <thead><tr><th>Contexte</th><th>Répartition</th><th>Commentaire</th></tr></thead>
+            <tbody>
+              <tr><td>Piste sèche</td><td>+1 à +3 vers l’avant</td><td>Stabilise l’entrée, réduit le sous-virage</td></tr>
+              <tr><td>Mouillé</td><td>0 à -2</td><td>Évite le blocage, plus de stabilité</td></tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+
+      <div class="steps" style="margin-top:18px">
+        <div class="step">
+          <div class="num">01</div>
+          <h4>Regard loin</h4>
+          <p>Projette ton regard 2–3 virages à l’avance. Anticipe les transferts de masse et prépare la voiture tôt.</p>
+        </div>
+        <div class="step">
+          <div class="num">02</div>
+          <h4>Volant droit = gaz</h4>
+          <p>Plus tes roues sont droites, plus tu peux mettre de gaz. Évite l’accélération en appui maximal.</p>
+        </div>
+        <div class="step">
+          <div class="num">03</div>
+          <h4>Sorties avant entrées</h4>
+          <p>Priorise la vitesse de sortie. Sacrifie parfois l’entrée pour une ligne droite plus rapide.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="reglages" class="section">
+      <h2>Réglages voiture (BOP/off et Custom)</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Transmission & différentiel</h3>
+          <p>
+            Pour les boîtes réglables, commence par la vitesse max souhaitée, puis affine les rapports intermédiaires sur les sections clés.
+            Au différentiel (LSD): une faible accélération (ex. 10–15) aide à tourner en sortie; trop haut = sous-virage en puissance.
+          </p>
+          <div class="tips">
+            <div class="tip">
+              <div class="tag">Boîte</div>
+              <p>Évite le rupteur en bout de ligne droite. Laisse 2–3% de marge au tour de qualif.</p>
+            </div>
+            <div class="tip">
+              <div class="tag">LSD Frein</div>
+              <p>Un peu plus haut pour stabiliser les freinages droits; plus bas pour aider à pivoter.</p>
+            </div>
+            <div class="tip">
+              <div class="tag">Final</div>
+              <p>Règle le pont final pour étager finement sans perdre l’allonge.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Suspensions & aérodynamique</h3>
+          <p>
+            Carrossage modéré et pincement arrière léger pour stabiliser la traction. Abaisse la caisse sans talonner les vibreurs.
+            L’appui élevé sécurise mais coûte de la Vmax: trouve l’équilibre en fonction du circuit (Monza vs Suzuka).
+          </p>
+          <div class="warn">
+            Attention: trop de carrossage peut « refroidir » la bande centrale et réduire l’adhérence en ligne droite.
+          </div>
+        </article>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>Pression des pneus et températures</h3>
+        <p>Dans GT7, surveille l’usure et la couleur d’adhérence. Si l’avant sature, augmente l’appui avant, adoucis la barre antiroulis ou recule un peu la répartition de freinage.</p>
+        <table aria-label="Choix des pneus selon conditions">
+          <thead><tr><th>Conditions</th><th>Pneus</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td>Sprint sec</td><td>SS (Sport Soft) / RS (Racing Soft)</td><td>Grip max, usure rapide</td></tr>
+            <tr><td>Stint long</td><td>SM / RM</td><td>Compromis usure/temps</td></tr>
+            <tr><td>Mouillé</td><td>IM / W</td><td>Intermédiaires si trajectoire humide, Wet si flaques</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="strategie" class="section">
+      <h2>Stratégie de course</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="pill">Carburant</span>
+          <h3>Gestion du fuel</h3>
+          <p>
+            Utilise le mélange de carburant (Map) en fonction des phases: attaque en qualif, éco en trafic.
+            Lève tôt et roule en roue libre avant les gros freinages pour économiser sans perdre trop de temps.
+          </p>
+          <ul>
+            <li>Slipstream: reste à 0,5–0,8 s pour profiter de l’aspiration sans surchauffer.</li>
+            <li>Short shift: passe un rapport plus tôt en éco pour réduire la conso.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="pill">Arrêts & pneumatiques</span>
+          <h3>Plan de pitstop</h3>
+          <p>
+            Calcule la fenêtre d’arrêt selon l’usure et la conso. Évite de sortir au cœur du trafic.
+            Si la pluie menace, étends le stint sur slicks si la piste reste tiède (ligne sèche).
+          </p>
+          <div class="notice">
+            Conseil: vise des relais réguliers (écart < 0,5 s/tour). La constance bat souvent la vitesse brute.
+          </div>
+        </article>
+      </div>
+
+      <div class="steps" style="margin-top:18px">
+        <div class="step">
+          <div class="num">01</div>
+          <h4>Qualif d’abord</h4>
+          <p>Un tour clair et un bon placement sur la grille simplifient la gestion de course.</p>
+        </div>
+        <div class="step">
+          <div class="num">02</div>
+          <h4>Départ propre</h4>
+          <p>Protéger l’intérieur, éviter les contacts et garder des pneus froids en vie vaut plus que 2 places gagnées au T1.</p>
+        </div>
+        <div class="step">
+          <div class="num">03</div>
+          <h4>Lecture du trafic</h4>
+          <p>Anticipe où l’adversaire est faible. Prépare ta sortie pour dépasser avant la zone de freinage.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="permis" class="section">
+      <h2>Progresser avec les permis et missions</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Permis: méthode or</h3>
+          <p>
+            Analyse la démo or, pose des repères visuels, segmente le run en 2–3 parties.
+            Gagne d’abord la régularité en argent, puis pousse l’entrée/sortie pour l’or.
+          </p>
+          <ul>
+            <li>Rejoue instantanément et garde l’élan mental.</li>
+            <li>Change un seul paramètre à la fois (freinage, corde, sortie).</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Missions & CE (Circuit Experience)</h3>
+          <p>
+            Utilise CE pour apprendre chaque secteur. Les secteurs lents dictent souvent 70% du chrono total.
+            Combine « fantôme » et lignes idéales pour visualiser le gain.
+          </p>
+          <div class="warn">
+            Erreur classique: surpiloter. Si tu te bats avec le volant, tu perds du temps. Fluidité > agressivité.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Rappels rapides</h2>
+      <div class="tips">
+        <div class="tip">
+          <div class="tag">Caméra & FOV</div>
+          <p>Choisis une vue stable (cockpit/capôt) et un FOV cohérent pour mieux jauger les vitesses.</p>
+        </div>
+        <div class="tip">
+          <div class="tag">Force Feedback</div>
+          <p>Privilégie un FFB lisible à un FFB lourd: l’info prime sur la force brute.</p>
+        </div>
+        <div class="tip">
+          <div class="tag">Chronos</div>
+          <p>Tourner régulièrement en hotlap améliore la mémoire musculaire et la précision des freins.</p>
+        </div>
+      </div>
+
+      <div class="gallery" style="margin-top:10px">
+        <figure class="img-card">
+          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1200&auto=format&fit=crop" alt="Voiture GT sur circuit au coucher du soleil" />
+          <figcaption class="caption">Trajectoire propre = sortie rapide</figcaption>
+        </figure>
+        <figure class="img-card">
+          <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?q=80&w=1200&auto=format&fit=crop" alt="Intérieur volant et instrumentation" />
+          <figcaption class="caption">Repères de freinage constants</figcaption>
+        </figure>
+        <figure class="img-card">
+          <img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?q=80&w=1200&auto=format&fit=crop" alt="Pitstop et stratégie pneus" />
+          <figcaption class="caption">Stratégie pneus/carburant</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <footer>
+      <span class="tag">© 2025 GT7 Tutoriel</span>
+      <span class="tag">Thème clair</span>
+      <span class="tag">Objectif: constance et propreté</span>
+    </footer>
+  </div>
+</body>
+</html>

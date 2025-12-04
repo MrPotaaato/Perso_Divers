@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Programmes TV France — Guide Coloré du Soir</title>
+  <meta name="description" content="Site coloré et moderne pour découvrir les programmes télévision en France : chaînes, catégories, horaires et favoris." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0a0c12;
+      --panel:#101522;
+      --text:#f7fbff;
+      --muted:#d9e5f2;
+      --line:rgba(255,255,255,0.12);
+      --shadow:0 28px 60px rgba(0,0,0,0.45);
+      --radius:18px;
+      --radius-sm:12px;
+      --gap:22px;
+      --max:1160px;
+
+      /* Palette colorée */
+      --c1:#FF6B6B;  /* rouge corail */
+      --c2:#FFD166;  /* jaune doré */
+      --c3:#06D6A0;  /* vert menthe */
+      --c4:#4ECDC4;  /* turquoise */
+      --c5:#7C5CFF;  /* violet vif */
+      --c6:#EF476F;  /* framboise */
+      --c7:#1FA2FF;  /* bleu ciel */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:
+        radial-gradient(1200px 600px at 90% -200px, rgba(255,107,107,0.12), transparent 60%),
+        radial-gradient(900px 500px at -20% -100px, rgba(127,92,255,0.14), transparent 60%),
+        radial-gradient(800px 450px at 30% 100%, rgba(6,214,160,0.08), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    a{color:#fff;text-decoration:none}
+    .wrap{max-width:var(--max);margin:0 auto;padding:30px var(--gap) 80px}
+    header{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:16px;margin-bottom:34px
+    }
+    .logo{
+      display:flex; align-items:center; gap:14px; text-decoration:none;
+    }
+    .logo-mark{
+      width:48px;height:48px;border-radius:14px;
+      background:
+        conic-gradient(from 180deg at 50% 50%, var(--c7), var(--c5), var(--c1), var(--c2), var(--c3), var(--c4), var(--c6), var(--c7));
+      position:relative; box-shadow: var(--shadow);
+      outline:2px solid rgba(255,255,255,0.15);
+    }
+    .logo-mark::after{
+      content:"";
+      position:absolute; inset:10px; border-radius:10px;
+      background:
+        linear-gradient(135deg, rgba(0,0,0,0.25), rgba(255,255,255,0.08));
+      mix-blend:overlay;
+    }
+    .logo-text{
+      font-family:"Poppins", Inter, system-ui;
+      font-weight:800; letter-spacing:0.2px; font-size:22px;
+      background: linear-gradient(90deg, var(--c7), var(--c5), var(--c1));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    nav{display:flex; gap:10px; flex-wrap:wrap}
+    nav a{
+      padding:8px 12px; border-radius:12px; transition:all .2s;
+      color:#eaf4ff; border:1px solid var(--line);
+      background:linear-gradient(135deg, rgba(127,92,255,0.18), rgba(79,205,196,0.12));
+    }
+    nav a:hover{transform:translateY(-1px); box-shadow: 0 10px 20px rgba(0,0,0,0.25)}
+
+    .hero{
+      border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+      background:
+        linear-gradient(160deg, rgba(16,21,34,0.7), rgba(16,21,34,0.65)),
+        radial-gradient(1200px 800px at -20% -40%, rgba(255,209,102,0.18), transparent 60%),
+        radial-gradient(1000px 600px at 120% 120%, rgba(6,214,160,0.16), transparent 60%),
+        radial-gradient(800px 500px at 0% 100%, rgba(127,92,255,0.16), transparent 60%),
+        var(--panel);
+      box-shadow: var(--shadow);
+      position:relative;
+    }
+    .hero-content{ padding:70px 36px 80px }
+    .kicker{
+      color:#fff; text-transform:uppercase; letter-spacing:2.2px; font-size:12px;
+      display:inline-flex; gap:8px;
+    }
+    .kicker .dot{width:10px; height:10px; border-radius:50%; display:inline-block}
+    .dot.c1{background:var(--c1)} .dot.c2{background:var(--c2)} .dot.c3{background:var(--c3)}
+    h1{
+      font-family:"Poppins", Inter, system-ui;
+      font-weight:800; font-size:44px; line-height:1.1; margin:12px 0 14px;
+      background: linear-gradient(90deg, var(--c7), var(--c5), var(--c1), var(--c2));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .subtitle{max-width:820px;color:var(--muted); font-size:18px}
+    .cta-row{display:flex; gap:14px; flex-wrap:wrap; margin-top:26px}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:12px 16px; border-radius:12px; border:1px solid var(--line);
+      background:linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      color:var(--text); cursor:pointer;
+      transition:transform .08s ease, background .2s, box-shadow .2s;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg, var(--c7), var(--c5), var(--c1));
+      color:#0b1220; font-weight:700; border:none;
+    }
+    .btn:hover{transform:translateY(-1px); box-shadow: 0 12px 28px rgba(0,0,0,0.35)}
+
+    .filters{
+      margin-top:24px; display:grid; grid-template-columns:1fr; gap:var(--gap);
+    }
+    @media(min-width:900px){ .filters{ grid-template-columns: 2fr 1fr 1fr; } }
+    .filter-card{
+      background:linear-gradient(180deg, rgba(26,32,45,0.6), rgba(22,28,40,0.7));
+      border:1px solid var(--line); border-radius:var(--radius);
+      padding:16px; box-shadow: var(--shadow);
+    }
+    .filter-card label{display:block; font-weight:600; margin-bottom:8px}
+    select, input[type="date"]{
+      width:100%; padding:12px; border-radius:12px; border:1px solid var(--line);
+      background:#0b111b; color:var(--text);
+    }
+    .chips{
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .chip{
+      padding:8px 12px; border-radius:999px; color:#0a0c12; font-weight:700;
+      border:1px solid rgba(255,255,255,0.15);
+    }
+    .chip.c1{background:var(--c1)} .chip.c2{background:var(--c2)} .chip.c3{background:var(--c3)}
+    .chip.c4{background:var(--c4)} .chip.c5{background:var(--c5)} .chip.c6{background:var(--c6)}
+
+    .section{margin-top:48px}
+    .section h2{
+      font-family:"Poppins", Inter; font-size:28px; margin:0 0 16px;
+      border-left:6px solid var(--c7); padding-left:12px;
+      background: linear-gradient(90deg, var(--c7), var(--c4)); -webkit-background-clip:text; color:transparent;
+    }
+
+    .grid{
+      display:grid; grid-template-columns:1fr; gap:var(--gap); margin-top:18px;
+    }
+    @media(min-width:900px){ .grid{ grid-template-columns: 1.4fr 1fr; } }
+
+    .programs{
+      display:grid; grid-template-columns:1fr; gap:var(--gap);
+    }
+    .card{
+      position:relative;
+      background:
+        linear-gradient(135deg, rgba(31,162,255,0.12), rgba(127,92,255,0.12)),
+        linear-gradient(180deg, rgba(26,32,45,0.6), rgba(22,28,40,0.78));
+      border:1px solid var(--line); border-radius:var(--radius);
+      padding:18px; box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card::before{
+      content:""; position:absolute; inset:-30% -10% auto auto; width:220px; height:220px; border-radius:50%;
+      background: radial-gradient(closest-side, rgba(255,209,102,0.35), transparent 70%);
+      transform:translate(0, -40%);
+      filter:blur(16px); opacity:0.7; pointer-events:none;
+    }
+    .title-row{
+      display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px;
+    }
+    .title{
+      font-weight:800; font-size:20px;
+      background: linear-gradient(90deg, var(--c1), var(--c5));
+      -webkit-background-clip:text; color:transparent;
+    }
+    .time{font-weight:700; color:#ffe598}
+    .meta{color:var(--muted); font-size:14px; display:flex; gap:12px; flex-wrap:wrap}
+    .badge{
+      padding:6px 10px; border-radius:999px; font-size:12px; font-weight:700; color:#0a0c12;
+      background:linear-gradient(135deg, var(--c3), var(--c4)); border:1px solid rgba(255,255,255,0.2)
+    }
+    .desc{margin-top:8px; color:#eaf2ff}
+    .actions{margin-top:12px; display:flex; gap:10px; flex-wrap:wrap}
+
+    .sidebar{
+      display:grid; gap:var(--gap);
+    }
+    .side-card{
+      background:linear-gradient(180deg, rgba(20,26,36,0.7), rgba(20,26,36,0.8));
+      border:1px solid var(--line); border-radius:var(--radius);
+      padding:16px; box-shadow: var(--shadow);
+    }
+    .side-title{
+      font-weight:800; font-size:18px;
+      background: linear-gradient(90deg, var(--c6), var(--c2));
+      -webkit-background-clip:text; color:transparent;
+      margin-bottom:10px;
+    }
+    .channel-list{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+    .channel{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding:10px 12px; border-radius:12px; border:1px solid var(--line);
+      background:linear-gradient(135deg, rgba(255,107,107,0.18), rgba(127,92,255,0.18));
+    }
+    .channel .name{font-weight:700}
+    .channel .tag{
+      padding:6px 10px; border-radius:999px; font-size:12px; font-weight:700; color:#0a0c12;
+      background:linear-gradient(135deg, var(--c2), var(--c1));
+    }
+
+    .notice{
+      margin-top:18px; color:#fff; font-size:14px;
+      background:linear-gradient(135deg, rgba(6,214,160,0.18), rgba(127,92,255,0.18));
+      border:1px dashed rgba(255,255,255,0.25);
+      padding:12px 14px; border-radius:12px;
+    }
+
+    footer{
+      margin-top:60px; padding:22px; color:var(--muted);
+      border-top:1px solid var(--line);
+      display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+    .tag{
+      padding:6px 10px; border-radius:10px; background:rgba(255,255,255,0.08); border:1px solid var(--line);
+      font-size:13px; color:var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="#">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">Programmes TV France</span>
+      </a>
+      <nav>
+        <a href="#ce-soir">Ce soir</a>
+        <a href="#chaines">Chaînes</a>
+        <a href="#categories">Catégories</a>
+        <a href="#favoris">Favoris</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero" aria-label="Introduction aux programmes TV en France">
+      <div class="hero-content">
+        <div class="kicker">
+          <span class="dot c1"></span> TNT
+          <span class="dot c2"></span> Ciné & Séries
+          <span class="dot c3"></span> Sports & Docs
+        </div>
+        <h1>Découvre les programmes TV en France</h1>
+        <p class="subtitle">
+          Un site coloré et moderne pour parcourir les grilles TV du jour, filtrer par chaîne, horaire ou catégorie,
+          et ajouter tes émissions à tes favoris.
+        </p>
+        <div class="cta-row">
+          <a href="#ce-soir" class="btn btn-primary">Voir « Ce soir »</a>
+          <a href="#categories" class="btn">Parcourir les catégories</a>
+        </div>
+
+        <div class="filters">
+          <div class="filter-card">
+            <label for="date">Date</label>
+            <input id="date" type="date" />
+          </div>
+          <div class="filter-card">
+            <label for="channel">Chaîne</label>
+            <select id="channel">
+              <option value="">Toutes les chaînes</option>
+              <option>TF1</option>
+              <option>France 2</option>
+              <option>France 3</option>
+              <option>Canal+</option>
+              <option>France 5</option>
+              <option>M6</option>
+              <option>Arte</option>
+              <option>C8</option>
+              <option>W9</option>
+              <option>TMC</option>
+              <option>TFX</option>
+            </select>
+          </div>
+          <div class="filter-card">
+            <label>Catégories</label>
+            <div class="chips">
+              <button class="chip c1" data-cat="film">Film</button>
+              <button class="chip c5" data-cat="serie">Série</button>
+              <button class="chip c3" data-cat="doc">Documentaire</button>
+              <button class="chip c4" data-cat="sport">Sport</button>
+              <button class="chip c2" data-cat="divertissement">Divertissement</button>
+              <button class="chip c6" data-cat="info">Info</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ce-soir" class="section">
+      <h2>Ce soir à la TV</h2>
+      <div class="grid">
+        <div class="programs" id="programs">
+          <!-- Exemple de cartes (données fictives) -->
+          <article class="card">
+            <div class="title-row">
+              <div class="title">Le Grand Film</div>
+              <div class="time">21:10 • TF1</div>
+            </div>
+            <div class="meta">
+              <span class="badge">Film</span>
+              <span>Durée: 2h05</span>
+              <span>Genre: Action</span>
+            </div>
+            <p class="desc">Un blockbuster rythmé, idéal pour une soirée pop-corn. Casting cinq étoiles et scènes spectaculaires.</p>
+            <div class="actions">
+              <button class="btn btn-primary">Ajouter aux favoris</button>
+              <button class="btn">Détails</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="title-row">
+              <div class="title">Série — Épisode 3</div>
+              <div class="time">21:10 • France 2</div>
+            </div>
+            <div class="meta">
+              <span class="badge" style="background:linear-gradient(135deg,var(--c5),var(--c7));">Série</span>
+              <span>Durée: 52 min</span>
+              <span>Genre: Drame</span>
+            </div>
+            <p class="desc">L’intrigue s’intensifie et révèle un secret inattendu. À ne pas manquer si tu suis la saison.</p>
+            <div class="actions">
+              <button class="btn btn-primary">Ajouter aux favoris</button>
+              <button class="btn">Détails</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="title-row">
+              <div class="title">Documentaire Nature</div>
+              <div class="time">20:55 • Arte</div>
+            </div>
+            <div class="meta">
+              <span class="badge" style="background:linear-gradient(135deg,var(--c3),var(--c4));">Documentaire</span>
+              <span>Durée: 1h30</span>
+              <span>Genre: Nature</span>
+            </div>
+            <p class="desc">Une immersion fascinante dans des écosystèmes préservés, filmée avec une esthétique remarquable.</p>
+            <div class="actions">
+              <button class="btn btn-primary">Ajouter aux favoris</button>
+              <button class="btn">Détails</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="title-row">
+              <div class="title">Match de Ligue</div>
+              <div class="time">21:00 • Canal+</div>
+            </div>
+            <div class="meta">
+              <span class="badge" style="background:linear-gradient(135deg,var(--c2),var(--c6));">Sport</span>
+              <span>Durée: 2h00</span>
+              <span>Genre: Football</span>
+            </div>
+            <p class="desc">Affiche au sommet, analyses à la mi-temps et ambiance électrique. Les supporters sont prêts.</p>
+            <div class="actions">
+              <button class="btn btn-primary">Ajouter aux favoris</button>
+              <button class="btn">Détails</button>
+            </div>
+          </article>
+        </div>
+
+        <aside class="sidebar">
+          <div class="side-card">
+            <div class="side-title">Chaînes populaires</div>
+            <div class="channel-list">
+              <div class="channel">
+                <span class="name">TF1</span><span class="tag">TNT</span>
+              </div>
+              <div class="channel">
+                <span class="name">France 2</span><span class="tag">TNT</span>
+              </div>
+              <div class="channel">
+                <span class="name">France 3</span><span class="tag">TNT</span>
+              </div>
+              <div class="channel">
+                <span class="name">Canal+</span><span class="tag">Canal</span>
+              </div>
+              <div class="channel">
+                <span class="name">M6</span><span class="tag">TNT</span>
+              </div>
+              <div class="channel">
+                <span class="name">Arte</span><span class="tag">Culture</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="side-card">
+            <div class="side-title">Conseil rapide</div>
+            <p class="notice">
+              Filtre par chaîne et catégorie, puis ajoute aux favoris pour retrouver rapidement tes programmes du soir.
+            </p>
+          </div>
+
+          <div class="side-card">
+            <div class="side-title">Favoris</div>
+            <ul id="favorites" style="list-style:none; padding-left:0; margin:0; color:#eaf4ff">
+              <!-- Rempli dynamiquement -->
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="categories" class="section">
+      <h2>Catégories</h2>
+      <div class="chips" aria-label="Liste de catégories">
+        <button class="chip c1">Films</button>
+        <button class="chip c5">Séries</button>
+        <button class="chip c3">Documentaires</button>
+        <button class="chip c4">Sports</button>
+        <button class="chip c2">Divertissements</button>
+        <button class="chip c6">Infos</button>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <div class="side-card">
+        <p>Une suggestion ou un flux TV à intégrer ? Écris-nous.</p>
+        <form class="grid" action="#" method="post" novalidate>
+          <div class="side-card" style="padding:16px">
+            <label for="name">Nom</label>
+            <input id="name" name="name" type="text" placeholder="Ton nom"
+                   style="margin-top:8px;width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b111b;color:var(--text)">
+          </div>
+          <div class="side-card" style="padding:16px">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="ton@email.com"
+                   style="margin-top:8px;width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b111b;color:var(--text)">
+          </div>
+          <div class="side-card" style="grid-column:1/-1; padding:16px">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Ton message"
+                      style="margin-top:8px;width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b111b;color:var(--text)"></textarea>
+            <div style="margin-top:12px; display:flex; gap:12px">
+              <button class="btn btn-primary" type="submit">Envoyer</button>
+              <button class="btn" type="reset">Effacer</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <span class="tag">© 2025 Programmes TV France</span>
+      <span class="tag">Design coloré & moderne</span>
+      <span class="tag">Données: à intégrer via API guide TV</span>
+    </footer>
+  </div>
+
+  <script>
+    // Données fictives de démonstration
+    const demoPrograms = [
+      { title: "Le Grand Film", time: "21:10", channel: "TF1", cat: "film" },
+      { title: "Série — Épisode 3", time: "21:10", channel: "France 2", cat: "serie" },
+      { title: "Documentaire Nature", time: "20:55", channel: "Arte", cat: "doc" },
+      { title: "Match de Ligue", time: "21:00", channel: "Canal+", cat: "sport" }
+    ];
+
+    const favorites = [];
+
+    function addFavorite(title){
+      if(!favorites.includes(title)){
+        favorites.push(title);
+        renderFavorites();
+      }
+    }
+
+    function renderFavorites(){
+      const ul = document.getElementById("favorites");
+      ul.innerHTML = "";
+      favorites.forEach(f => {
+        const li = document.createElement("li");
+        li.style.padding = "8px 0";
+        li.textContent = "★ " + f;
+        ul.appendChild(li);
+      });
+    }
+
+    // Brancher les boutons "Ajouter aux favoris"
+    document.querySelectorAll(".card .actions .btn.btn-primary").forEach((btn, idx) => {
+      btn.addEventListener("click", () => addFavorite(demoPrograms[idx]?.title || ("Programme " + (idx+1))));
+    });
+
+    // Exemple d’intégration API (commenté)
+    /*
+    async function fetchTvPrograms({ date, channel, category }){
+      // Remplacer par un endpoint réel (EPG/Guide TV)
+      // const res = await fetch(`https://api.exemple-tv.fr/programmes?date=${date}&channel=${channel}&category=${category}`);
+      // const data = await res.json();
+      // renderPrograms(data);
+    }
+
+    function renderPrograms(list){
+      const container = document.getElementById("programs");
+      container.innerHTML = "";
+      list.forEach(item => {
+        // Construire les cartes dynamiquement
+      });
+    }
+    */
+  </script>
+</body>
+</html>
